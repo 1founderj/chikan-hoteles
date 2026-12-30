@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { createTourReservation } from '@/lib/tour.functions';
 import { type Tour } from '@/lib/tours';
@@ -23,7 +23,7 @@ type Receipt = {
 export function TourBookingForm({ locale, tour }: { locale: Locale; tour: Tour }) {
   const send = useServerFn(createTourReservation);
   const [step, setStep] = useState<0 | 1 | 2>(0);
-  const [variantSlug, setVariantSlug] = useState(tour.variants[0]?.slug ?? '');
+  const [variantSlug, setVariantSlug] = useState('');
   const [date, setDate] = useState('');
   const [people, setPeople] = useState(2);
   const [firstName, setFirstName] = useState('');
@@ -34,6 +34,7 @@ export function TourBookingForm({ locale, tour }: { locale: Locale; tour: Tour }
   const [paymentMethod, setPaymentMethod] = useState<'izipay' | 'culqi'>('izipay');
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [error, setError] = useState('');
+  const [modalityError, setModalityError] = useState('');
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
   const unitPrice = currency === 'PEN' ? tour.pricePenCents : tour.priceUsdCents;
@@ -52,6 +53,11 @@ export function TourBookingForm({ locale, tour }: { locale: Locale; tour: Tour }
 
   function continueToReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (tour.variants.length > 0 && !variantSlug) {
+      setModalityError(tr(locale, 'Elige una modalidad para continuar con la reserva.', 'Choose a tour option to continue with your booking.'));
+      return;
+    }
+    setModalityError('');
     setError('');
     setStep(1);
   }
@@ -149,22 +155,39 @@ export function TourBookingForm({ locale, tour }: { locale: Locale; tour: Tour }
         </form>
       ) : (
         <form onSubmit={continueToReview}>
+          {tour.variants.length > 0 && (
+            <fieldset className="variant-picker">
+              <legend>{tr(locale, 'Elige la modalidad del paseo', 'Choose your tour option')}</legend>
+              <p className="variant-picker-hint">{tr(locale, 'Toca la modalidad que quieres reservar. La opción elegida se marcará en rojo.', 'Tap the option you want to book. Your selection will be highlighted in red.')}</p>
+              <div className="variant-options">
+                {tour.variants.map((variant) => {
+                  const selected = variantSlug === variant.slug;
+                  return (
+                    <label className={`variant-option${selected ? ' selected' : ''}`} key={variant.slug}>
+                      <input
+                        className="variant-option-input"
+                        type="radio"
+                        name="tour-variant"
+                        value={variant.slug}
+                        checked={selected}
+                        onChange={() => {
+                          setVariantSlug(variant.slug);
+                          setModalityError('');
+                        }}
+                      />
+                      <span className="variant-option-check" aria-hidden="true">{selected && <Check size={15} />}</span>
+                      <span className="variant-option-copy">
+                        <strong>{tr(locale, variant.titleEs, variant.titleEn)}</strong>
+                        <small>{tr(locale, variant.detailEs, variant.detailEn)}</small>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              {modalityError && <p className="form-error" role="alert">{modalityError}</p>}
+            </fieldset>
+          )}
           <div className="form-grid">
-            {tour.variants.length > 0 && (
-              <label>
-                {tr(locale, 'Modalidad', 'Option')}
-                <Select value={variantSlug} onValueChange={setVariantSlug}>
-                  <SelectTrigger aria-label={tr(locale, 'Modalidad', 'Option')}><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {tour.variants.map((variant) => (
-                      <SelectItem key={variant.slug} value={variant.slug}>
-                        {tr(locale, variant.titleEs, variant.titleEn)} · {tr(locale, variant.detailEs, variant.detailEn)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </label>
-            )}
             <label>
               {tr(locale, 'Fecha', 'Date')}
               <input type="date" min={today} value={date} onChange={(event) => setDate(event.target.value)} required />
