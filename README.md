@@ -55,7 +55,7 @@ Sitio web en español e inglés para Chikan Hoteles (Arequipa): habitaciones, te
 
    Abre `http://localhost:8080/auth`, crea la cuenta con el correo invitado en `20261229000008_seed_admin_invite.sql`, confirma el correo e inicia sesión. El panel pedirá activar la verificación en dos pasos.
 
-6. En el panel, entra a **Fotos** y pulsa **Importar habitaciones y fotos**. Se crearán las 21 habitaciones provisionales y se subirán las 123 fotografías preparadas.
+6. En el panel, entra a **Fotos** y pulsa **Importar habitaciones y fotos**. Se crearán o actualizarán las 5 habitaciones y se subirán las 123 fotografías preparadas.
 
 ## Correo y tareas programadas
 
@@ -80,7 +80,7 @@ El servidor por defecto es Node (`node-server`). Si despliegas en otra plataform
 ## Estado actual
 
 - Web bilingüe, panel, roles, retenciones y lógica de disponibilidad implementados.
-- 21 habitaciones provisionales y 123 fotos preparadas para importar desde el panel.
+- 5 habitaciones confirmadas (Superior, Doble, Estándar, Individual y Familiar) con tarifas, camas y servicios; 123 fotos preparadas para importar desde el panel. Las tarifas incluyen IGV + impuestos.
 - Paseos: ficha con galería, formulario de reserva por pasos y tabla `tour_reservations`; el pago llega hasta el formulario de tarjeta y queda pendiente de la integración con Izipay/Culqi y de las tarifas.
 - Eventos y terraza: reserva en línea por pasos y tabla `experience_reservations`; las reservas ya no se envían por correo y se ven en el panel. El cargo con tarjeta queda pendiente de la pasarela.
 - Pendiente: datos reales y tarifas del hotel, integración de Izipay y Culqi, iCal, GA4 y publicación del dominio.

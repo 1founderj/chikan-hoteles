@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { HOTEL_SEED_ROOMS, HOTEL_SEED_PHOTOS } from '@/lib/hotel-photo-seed';
+import { HOTEL_SEED_ROOMS, HOTEL_SEED_PHOTOS, type HotelSeedRoom } from '@/lib/hotel-photo-seed';
 
 type ImportProgress = {
   phase: 'rooms' | 'photos' | 'done';
@@ -13,6 +13,28 @@ type ImportProgress = {
 function isPlaceholder(name: string) {
   const value = name.toLowerCase();
   return value.includes('por confirmar') || value.includes('nombre provisional') || value.includes('provisional name') || value.includes('to be confirmed');
+}
+
+function roomSeedValues(room: HotelSeedRoom) {
+  return {
+    name_es: room.nameEs,
+    name_en: room.nameEn,
+    description_es: room.descriptionEs,
+    description_en: room.descriptionEn,
+    beds_es: room.bedsEs,
+    beds_en: room.bedsEn,
+    max_guests: room.maxGuests,
+    size_m2: room.sizeM2,
+    amenities_es: room.amenitiesEs,
+    amenities_en: room.amenitiesEn,
+    base_price_pen_cents: room.basePricePenCents,
+    base_price_usd_cents: room.basePriceUsdCents,
+    total_units: room.totalUnits,
+    web_units: room.webUnits,
+    min_nights: room.minNights,
+    sort_order: room.sortOrder,
+    is_published: room.isPublished,
+  };
 }
 
 export function PhotoImporter() {
@@ -39,18 +61,13 @@ export function PhotoImporter() {
         if (!existing) {
           const { error: insertError } = await supabase.from('room_types').insert({
             slug: room.slug,
-            name_es: room.nameEs,
-            name_en: room.nameEn,
-            description_es: 'Descripción por confirmar.',
-            description_en: 'Description to be confirmed.',
-            is_published: true,
-            sort_order: room.number,
+            ...roomSeedValues(room),
           });
           if (insertError) throw new Error(`No se pudo crear la habitación ${room.number}: ${insertError.message}`);
         } else if (isPlaceholder(existing.name_es) || isPlaceholder(existing.name_en)) {
           const { error: updateError } = await supabase
             .from('room_types')
-            .update({ name_es: room.nameEs, name_en: room.nameEn, is_published: true, sort_order: room.number })
+            .update(roomSeedValues(room))
             .eq('id', existing.id);
           if (updateError) throw new Error(`No se pudo actualizar la habitación ${room.number}: ${updateError.message}`);
         }
@@ -61,6 +78,7 @@ export function PhotoImporter() {
       const { data: refreshedRooms, error: refreshError } = await supabase.from('room_types').select('id,slug');
       if (refreshError) throw refreshError;
       const roomIds = new Map((refreshedRooms ?? []).map(room => [room.slug, room.id] as const));
+      const roomSlugByNumber = new Map(HOTEL_SEED_ROOMS.map(room => [room.number, room.slug] as const));
 
       const { data: existingPhotos, error: photosError } = await supabase.from('photos').select('storage_path');
       if (photosError) throw photosError;
@@ -86,7 +104,9 @@ export function PhotoImporter() {
 
           let roomId: string | null = null;
           if (photo.room !== null) {
-            const id = roomIds.get(`habitacion-${photo.room}`);
+            const slug = roomSlugByNumber.get(photo.room);
+            if (!slug) throw new Error(`No se encontró la habitación ${photo.room}.`);
+            const id = roomIds.get(slug);
             if (!id) throw new Error(`No se encontró la habitación ${photo.room}.`);
             roomId = id;
           }
@@ -130,7 +150,7 @@ export function PhotoImporter() {
     <div className="admin-form">
       <h2>Importar habitaciones y fotografías</h2>
       <p>
-        Crea o actualiza las {HOTEL_SEED_ROOMS.length} habitaciones con nombre provisional y sube {HOTEL_SEED_PHOTOS.length} fotografías
+        Crea o actualiza las {HOTEL_SEED_ROOMS.length} habitaciones con sus tarifas y servicios, y sube {HOTEL_SEED_PHOTOS.length} fotografías
         optimizadas de las habitaciones, la casona, la terraza y la sala de convenciones. Se puede ejecutar de nuevo sin duplicar.
       </p>
       <p>Se usa tu sesión de administrador. Mantén esta pestaña abierta hasta que termine.</p>
