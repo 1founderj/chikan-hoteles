@@ -13,7 +13,7 @@
 ## Espera datos o acceso externo
 - [ ] Crear el proyecto Supabase propio, aplicar `supabase/migrations` y completar `.env` (URL, claves públicas, clave de servicio y, si se usa, Resend).
 - [ ] Importar las 21 habitaciones provisionales y las 123 fotografías preparadas desde el panel (Fotos → Importar).
-- [ ] Paseos: confirmar las tarifas por persona y el porcentaje de adelanto; conectar Izipay y Culqi para cobrar las reservas. La ficha, la galería y el registro de reservas ya están implementados.
+- [ ] Paseos, eventos y terraza: confirmar las tarifas y el porcentaje de adelanto; conectar Izipay y Culqi para cobrar las reservas. La ficha, la galería, los formularios por pasos y el registro de reservas ya están implementados; el flujo llega hasta el formulario de tarjeta, pero el cargo aún no se ejecuta.
 - [ ] Completar fases 2–3 con ficha real de habitaciones, tarifas PEN/USD, cantidades y políticas confirmadas. La reserva web permanece desactivada.
 - [ ] Verificar alta del segundo factor y carga/edición administrativa con la cuenta real: la sesión temporal de prueba no admite registrar un factor. La restricción de acceso sin segundo factor sí está comprobada; no se redujo la seguridad.
 - [ ] Probar el flujo de retención iniciado desde la web y su liberación con `pg_cron` o con `/api/cron/expire-holds`. Preparado sin cobros; espera datos reales y publicación.

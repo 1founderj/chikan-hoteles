@@ -598,6 +598,67 @@ export type Database = {
         }
         Relationships: []
       }
+      experience_reservations: {
+        Row: {
+          amount_cents: number | null
+          code: string
+          company: string
+          created_at: string
+          currency: string
+          email: string
+          first_name: string
+          id: string
+          last_name: string
+          notes: string
+          payment_method: string
+          people: number
+          phone: string
+          reservation_date: string
+          service: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          code: string
+          company?: string
+          created_at?: string
+          currency: string
+          email: string
+          first_name: string
+          id?: string
+          last_name: string
+          notes?: string
+          payment_method: string
+          people: number
+          phone?: string
+          reservation_date: string
+          service: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number | null
+          code?: string
+          company?: string
+          created_at?: string
+          currency?: string
+          email?: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          notes?: string
+          payment_method?: string
+          people?: number
+          phone?: string
+          reservation_date?: string
+          service?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

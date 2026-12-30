@@ -81,5 +81,6 @@ El servidor por defecto es Node (`node-server`). Si despliegas en otra plataform
 
 - Web bilingüe, panel, roles, retenciones y lógica de disponibilidad implementados.
 - 21 habitaciones provisionales y 123 fotos preparadas para importar desde el panel.
-- Paseos: ficha con galería, formulario de reserva y tabla `tour_reservations`; el cobro en línea queda pendiente de las tarifas y las llaves de Izipay/Culqi.
-- Pendiente: datos reales y tarifas del hotel, integración de Izipay y Culqi, correos de reserva, iCal, GA4 y publicación del dominio.
+- Paseos: ficha con galería, formulario de reserva por pasos y tabla `tour_reservations`; el pago llega hasta el formulario de tarjeta y queda pendiente de la integración con Izipay/Culqi y de las tarifas.
+- Eventos y terraza: reserva en línea por pasos y tabla `experience_reservations`; las reservas ya no se envían por correo y se ven en el panel. El cargo con tarjeta queda pendiente de la pasarela.
+- Pendiente: datos reales y tarifas del hotel, integración de Izipay y Culqi, iCal, GA4 y publicación del dominio.

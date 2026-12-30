@@ -15,7 +15,7 @@ export type TourReservationInput = {
 
 export type TourReservationResult = {
   code: string;
-  status: 'requested' | 'payment_pending';
+  status: 'payment_pending';
   paymentMethod: 'izipay' | 'culqi';
   currency: 'PEN' | 'USD';
   amountCents: number | null;
@@ -38,7 +38,7 @@ export async function createTourReservation(input: TourReservationInput): Promis
 
   const unitPrice = input.currency === 'PEN' ? tour.pricePenCents : tour.priceUsdCents;
   const amountCents = unitPrice === null ? null : unitPrice * input.people;
-  const status: TourReservationResult['status'] = amountCents === null ? 'requested' : 'payment_pending';
+  const status: TourReservationResult['status'] = 'payment_pending';
   const code = `T-${crypto.randomUUID().replaceAll('-', '').slice(0, 8).toUpperCase()}`;
   const row = {
     code,
@@ -82,25 +82,6 @@ export async function createTourReservation(input: TourReservationInput): Promis
     console.error('Tour reservation failed', error);
     throw new Error('No se pudo guardar la reserva.');
   }
-
-  const { sendOwnerEmail } = await import('./email.server');
-  await sendOwnerEmail({
-    subject: `Chikan: nueva reserva de paseo (${tour.titleEs})`,
-    text: [
-      `Reserva: ${code}`,
-      `Paseo: ${tour.titleEs}${variant ? ` · ${variant.titleEs}` : ''}`,
-      `Fecha: ${input.date}`,
-      `Personas: ${input.people}`,
-      `Moneda: ${input.currency}`,
-      `Monto: ${amountCents === null ? 'por confirmar' : (amountCents / 100).toFixed(2)}`,
-      `Método de pago: ${input.paymentMethod}`,
-      `Nombre: ${input.firstName} ${input.lastName}`,
-      `Correo: ${input.email}`,
-      `Teléfono: ${input.phone}`,
-    ].join('\n'),
-    replyTo: input.email,
-    idempotencyKey: `tour-${code}`,
-  });
 
   return { ...result, preview: false };
 }

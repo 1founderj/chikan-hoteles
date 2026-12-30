@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { createTourReservation } from '@/lib/tour.functions';
 import { type Tour } from '@/lib/tours';
-import { type Locale, tr, whatsapp, money } from '@/lib/hotel';
+import { type Locale, tr, money } from '@/lib/hotel';
+import { BookingSteps } from './booking-steps';
+import { CardPayment } from './card-payment';
 
 type Receipt = {
   code: string;
-  status: 'requested' | 'payment_pending';
+  status: 'payment_pending';
   paymentMethod: 'izipay' | 'culqi';
   currency: 'PEN' | 'USD';
   amountCents: number | null;
@@ -20,157 +22,182 @@ type Receipt = {
 
 export function TourBookingForm({ locale, tour }: { locale: Locale; tour: Tour }) {
   const send = useServerFn(createTourReservation);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const [variantSlug, setVariantSlug] = useState(tour.variants[0]?.slug ?? '');
+  const [date, setDate] = useState('');
+  const [people, setPeople] = useState(2);
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [currency, setCurrency] = useState<'PEN' | 'USD'>('PEN');
   const [paymentMethod, setPaymentMethod] = useState<'izipay' | 'culqi'>('izipay');
-  const [people, setPeople] = useState(2);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [error, setError] = useState('');
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
   const unitPrice = currency === 'PEN' ? tour.pricePenCents : tour.priceUsdCents;
   const totalPrice = unitPrice === null ? null : unitPrice * people;
+  const selectedVariant = tour.variants.find((variant) => variant.slug === variantSlug);
+  const methodLabel = paymentMethod === 'izipay' ? 'Izipay' : 'Culqi';
 
   const mutation = useMutation({
     mutationFn: send,
-    onSuccess: (result) => setReceipt(result),
+    onSuccess: (result) => {
+      setReceipt(result);
+      setStep(2);
+    },
     onError: (cause) => setError(cause instanceof Error ? cause.message : tr(locale, 'No se pudo registrar la reserva.', 'The reservation could not be registered.')),
   });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function continueToReview(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setStep(1);
+  }
+
+  function continueToPayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (mutation.isPending) return;
     setError('');
-    const form = new FormData(event.currentTarget);
     mutation.mutate({
       data: {
         tourSlug: tour.slug,
         variantSlug: tour.variants.length > 0 ? variantSlug : '',
-        date: String(form.get('date') ?? ''),
-        people: Math.max(1, Math.min(tour.maxPeople, Number(form.get('people') ?? 1))),
+        date,
+        people: Math.max(1, Math.min(tour.maxPeople, people)),
         currency,
         paymentMethod,
-        firstName: String(form.get('firstName') ?? ''),
-        lastName: String(form.get('lastName') ?? ''),
-        email: String(form.get('email') ?? ''),
-        phone: String(form.get('phone') ?? ''),
+        firstName,
+        lastName,
+        email,
+        phone,
       },
     });
   }
 
-  if (receipt) {
-    const method = receipt.paymentMethod === 'izipay' ? 'Izipay' : 'Culqi';
-    return (
-      <div className="inquiry-success" role="status">
-        <CheckCircle2 size={35} strokeWidth={1.3} />
-        <h3>{tr(locale, 'Reserva registrada.', 'Reservation registered.')}</h3>
-        <p>{tr(locale, 'Código', 'Code')}: <strong>{receipt.code}</strong></p>
-        <p>{tr(locale, `${tour.titleEs} · ${receipt.date} · ${receipt.people} personas`, `${tour.titleEn} · ${receipt.date} · ${receipt.people} people`)}</p>
-        <p>{tr(locale, 'Método de pago elegido', 'Selected payment method')}: <strong>{method}</strong></p>
-        {receipt.amountCents === null ? (
-          <small>{tr(locale, `Tarifa por confirmar. Recepción te contactará para confirmar el monto y el pago con ${method}.`, `Rate to be confirmed. Reception will contact you to confirm the amount and the payment with ${method}.`)}</small>
-        ) : (
-          <small>{tr(locale, `Total: ${money(receipt.amountCents, receipt.currency, locale)}. Pago pendiente de confirmación con ${method}.`, `Total: ${money(receipt.amountCents, receipt.currency, locale)}. Payment pending confirmation with ${method}.`)}</small>
-        )}
-        {receipt.preview && <small>{tr(locale, 'Vista previa local: la reserva se guardó solo en esta sesión; todavía no está en la base de datos.', 'Local preview: the reservation was saved only on this device; it is not in the database yet.')}</small>}
-        <a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">
-          {tr(locale, 'Confirmar con recepción', 'Confirm with reception')}<ArrowUpRight size={18} />
-        </a>
-      </div>
-    );
+  function summaryAmount(amountCents: number | null, displayCurrency: 'PEN' | 'USD') {
+    return amountCents === null
+      ? tr(locale, 'Tarifa por confirmar', 'Rate to be confirmed')
+      : money(amountCents, displayCurrency, locale);
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit}>
+    <div className="inquiry-form">
       <h3>{tr(locale, 'Reserva tu paseo', 'Book your tour')}</h3>
-      <p>{tr(locale, 'Elige la fecha, el número de personas y tu método de pago.', 'Choose the date, number of people and payment method.')}</p>
-      <div className="form-grid">
-        {tour.variants.length > 0 && (
-          <label>
-            {tr(locale, 'Modalidad', 'Option')}
-            <Select value={variantSlug} onValueChange={setVariantSlug}>
-              <SelectTrigger aria-label={tr(locale, 'Modalidad', 'Option')}><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {tour.variants.map((variant) => (
-                  <SelectItem key={variant.slug} value={variant.slug}>
-                    {tr(locale, variant.titleEs, variant.titleEn)} · {tr(locale, variant.detailEs, variant.detailEn)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </label>
-        )}
-        <label>
-          {tr(locale, 'Fecha', 'Date')}
-          <input name="date" type="date" min={today} required />
-        </label>
-        <label>
-          {tr(locale, 'Personas', 'People')}
-          <input
-            name="people"
-            type="number"
-            min={1}
-            max={tour.maxPeople}
-            value={people}
-            onChange={(event) => setPeople(Math.max(1, Math.min(tour.maxPeople, Number(event.target.value) || 1)))}
-            required
-          />
-        </label>
-        <label>
-          {tr(locale, 'Moneda', 'Currency')}
-          <Select value={currency} onValueChange={(value) => setCurrency(value === 'USD' ? 'USD' : 'PEN')}>
-            <SelectTrigger aria-label={tr(locale, 'Moneda', 'Currency')}><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="PEN">{tr(locale, 'Soles (PEN)', 'Soles (PEN)')}</SelectItem>
-              <SelectItem value="USD">{tr(locale, 'Dólares (USD)', 'Dollars (USD)')}</SelectItem>
-            </SelectContent>
-          </Select>
-        </label>
-        <label>
-          {tr(locale, 'Método de pago', 'Payment method')}
-          <Select value={paymentMethod} onValueChange={(value) => setPaymentMethod(value === 'culqi' ? 'culqi' : 'izipay')}>
-            <SelectTrigger aria-label={tr(locale, 'Método de pago', 'Payment method')}><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="izipay">Izipay</SelectItem>
-              <SelectItem value="culqi">Culqi</SelectItem>
-            </SelectContent>
-          </Select>
-        </label>
-        <label>
-          {tr(locale, 'Nombre', 'First name')}
-          <input name="firstName" autoComplete="given-name" required minLength={1} maxLength={100} />
-        </label>
-        <label>
-          {tr(locale, 'Apellido', 'Last name')}
-          <input name="lastName" autoComplete="family-name" required minLength={1} maxLength={100} />
-        </label>
-        <label>
-          {tr(locale, 'Correo electrónico', 'Email address')}
-          <input name="email" type="email" autoComplete="email" required maxLength={254} />
-        </label>
-        <label>
-          {tr(locale, 'Teléfono / WhatsApp', 'Phone / WhatsApp')}
-          <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
-        </label>
-      </div>
-      <div className="tour-booking-summary">
-        {totalPrice === null ? (
-          <>
-            <strong>{tr(locale, 'Tarifa por confirmar', 'Rate to be confirmed')}</strong>
-            <small>{tr(locale, 'Recepción confirmará el monto antes de cobrar. El pago en línea se habilita cuando estén configuradas las pasarelas.', 'Reception will confirm the amount before charging. Online payment is enabled once the gateways are configured.')}</small>
-          </>
-        ) : (
-          <>
-            <strong>{money(totalPrice, currency, locale)}</strong>
-            <small>{tr(locale, 'Pago pendiente de confirmación con la pasarela elegida.', 'Payment pending confirmation with the selected gateway.')}</small>
-          </>
-        )}
-      </div>
-      <button className="button-primary" type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? tr(locale, 'Registrando…', 'Saving…') : tr(locale, 'Solicitar reserva', 'Request reservation')}
-        <ArrowUpRight size={18} />
-      </button>
-      {error && <p className="form-error" role="alert">{error}</p>}
-    </form>
+      <p>{tr(locale, 'Completa tus datos, elige el método de pago y continúa a la tarjeta.', 'Complete your details, choose the payment method and continue to the card.')}</p>
+      <BookingSteps locale={locale} current={step} />
+
+      {step === 2 && receipt ? (
+        <>
+          <div className="service-summary">
+            <p><span>{tr(locale, 'Código', 'Code')}</span><strong>{receipt.code}</strong></p>
+            <p><span>{tr(locale, 'Paseo', 'Tour')}</span><strong>{tr(locale, tour.titleEs, tour.titleEn)}</strong></p>
+            {tour.variants.length > 0 && selectedVariant && <p><span>{tr(locale, 'Modalidad', 'Option')}</span><strong>{tr(locale, selectedVariant.titleEs, selectedVariant.titleEn)} · {tr(locale, selectedVariant.detailEs, selectedVariant.detailEn)}</strong></p>}
+            <p><span>{tr(locale, 'Fecha', 'Date')}</span><strong>{receipt.date}</strong></p>
+            <p><span>{tr(locale, 'Personas', 'People')}</span><strong>{receipt.people}</strong></p>
+            <p><span>{tr(locale, 'Método de pago', 'Payment method')}</span><strong>{receipt.paymentMethod === 'izipay' ? 'Izipay' : 'Culqi'}</strong></p>
+            <p><span>{tr(locale, 'Total', 'Total')}</span><strong>{summaryAmount(receipt.amountCents, receipt.currency)}</strong></p>
+          </div>
+          {receipt.preview && <p className="fine-print">{tr(locale, 'Vista previa local: la reserva se guardó solo en esta sesión; todavía no está en la base de datos.', 'Local preview: the reservation was saved only in this session; it is not in the database yet.')}</p>}
+          <CardPayment locale={locale} method={receipt.paymentMethod} code={receipt.code} />
+        </>
+      ) : step === 1 ? (
+        <form onSubmit={continueToPayment}>
+          <div className="service-summary">
+            <p><span>{tr(locale, 'Paseo', 'Tour')}</span><strong>{tr(locale, tour.titleEs, tour.titleEn)}</strong></p>
+            {tour.variants.length > 0 && selectedVariant && <p><span>{tr(locale, 'Modalidad', 'Option')}</span><strong>{tr(locale, selectedVariant.titleEs, selectedVariant.titleEn)} · {tr(locale, selectedVariant.detailEs, selectedVariant.detailEn)}</strong></p>}
+            <p><span>{tr(locale, 'Fecha', 'Date')}</span><strong>{date}</strong></p>
+            <p><span>{tr(locale, 'Personas', 'People')}</span><strong>{people}</strong></p>
+            <p><span>{tr(locale, 'Tarifa', 'Rate')}</span><strong>{summaryAmount(totalPrice, currency)}</strong></p>
+          </div>
+          <div className="form-grid">
+            <label>
+              {tr(locale, 'Moneda', 'Currency')}
+              <Select value={currency} onValueChange={(value) => setCurrency(value === 'USD' ? 'USD' : 'PEN')}>
+                <SelectTrigger aria-label={tr(locale, 'Moneda', 'Currency')}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="PEN">{tr(locale, 'Soles (PEN)', 'Soles (PEN)')}</SelectItem>
+                  <SelectItem value="USD">{tr(locale, 'Dólares (USD)', 'Dollars (USD)')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </label>
+            <label>
+              {tr(locale, 'Método de pago', 'Payment method')}
+              <Select value={paymentMethod} onValueChange={(value) => setPaymentMethod(value === 'culqi' ? 'culqi' : 'izipay')}>
+                <SelectTrigger aria-label={tr(locale, 'Método de pago', 'Payment method')}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="izipay">Izipay</SelectItem>
+                  <SelectItem value="culqi">Culqi</SelectItem>
+                </SelectContent>
+              </Select>
+            </label>
+          </div>
+          <p className="fine-print">
+            {tr(locale, `Continuarás al pago con tarjeta mediante ${methodLabel}.`, `You will continue to card payment through ${methodLabel}.`)}
+          </p>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <div className="booking-actions">
+            <button className="button-outline" type="button" onClick={() => setStep(0)}>
+              <ArrowLeft size={17} />{tr(locale, 'Volver', 'Back')}
+            </button>
+            <button className="button-primary" type="submit" disabled={mutation.isPending}>
+              {mutation.isPending ? tr(locale, 'Preparando el pago…', 'Preparing payment…') : tr(locale, 'Continuar al pago', 'Continue to payment')}
+              <ArrowUpRight size={18} />
+            </button>
+          </div>
+        </form>
+      ) : (
+        <form onSubmit={continueToReview}>
+          <div className="form-grid">
+            {tour.variants.length > 0 && (
+              <label>
+                {tr(locale, 'Modalidad', 'Option')}
+                <Select value={variantSlug} onValueChange={setVariantSlug}>
+                  <SelectTrigger aria-label={tr(locale, 'Modalidad', 'Option')}><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {tour.variants.map((variant) => (
+                      <SelectItem key={variant.slug} value={variant.slug}>
+                        {tr(locale, variant.titleEs, variant.titleEn)} · {tr(locale, variant.detailEs, variant.detailEn)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+            )}
+            <label>
+              {tr(locale, 'Fecha', 'Date')}
+              <input type="date" min={today} value={date} onChange={(event) => setDate(event.target.value)} required />
+            </label>
+            <label>
+              {tr(locale, 'Personas', 'People')}
+              <input type="number" min={1} max={tour.maxPeople} value={people} onChange={(event) => setPeople(Math.max(1, Math.min(tour.maxPeople, Number(event.target.value) || 1)))} required />
+            </label>
+            <label>
+              {tr(locale, 'Nombre', 'First name')}
+              <input autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} required minLength={1} maxLength={100} />
+            </label>
+            <label>
+              {tr(locale, 'Apellido', 'Last name')}
+              <input autoComplete="family-name" value={lastName} onChange={(event) => setLastName(event.target.value)} required minLength={1} maxLength={100} />
+            </label>
+            <label>
+              {tr(locale, 'Correo electrónico', 'Email address')}
+              <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} />
+            </label>
+            <label>
+              {tr(locale, 'Teléfono / WhatsApp', 'Phone / WhatsApp')}
+              <input type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={40} />
+            </label>
+          </div>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <div className="booking-actions">
+            <button className="button-primary" type="submit">
+              {tr(locale, 'Continuar', 'Continue')}<ArrowUpRight size={18} />
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
   );
 }

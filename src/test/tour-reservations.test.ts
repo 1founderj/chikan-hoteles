@@ -15,10 +15,10 @@ const base = {
 };
 
 describe('Tour reservations', () => {
-  it('registers a preview reservation with the chosen payment method and pending rate', async () => {
+  it('registers a preview reservation with the chosen payment method and pending payment', async () => {
     const result = await createTourReservation(base);
     expect(result.preview).toBe(true);
-    expect(result.status).toBe('requested');
+    expect(result.status).toBe('payment_pending');
     expect(result.amountCents).toBeNull();
     expect(result.paymentMethod).toBe('izipay');
     expect(result.currency).toBe('PEN');
