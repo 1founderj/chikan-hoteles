@@ -1,4 +1,4 @@
-﻿-- Chikan Hoteles: esquema completo, permisos, bucket de fotos, invitación de administrador, datos de contacto, cron y reservas de paseos.
+﻿-- Chikan Hoteles: esquema completo, permisos, bucket de fotos, invitación de administrador, datos de contacto, dirección, cron y reservas de paseos.
 -- Para un proyecto Supabase nuevo. Pegar en el editor SQL o aplicar con supabase db push.
 -- Si pg_cron no está disponible, elimina el bloque final (cron) y programa /api/cron/expire-holds.
 
@@ -699,4 +699,11 @@ create policy "Staff update tour reservations" on public.tour_reservations
 
 grant select, update on public.tour_reservations to authenticated;
 grant all on public.tour_reservations to service_role;
+
+-- ===== 20261229000012_hotel_address.sql =====
+-- Confirmed hotel address.
+update public.hotel_settings
+set address = 'C. la Merced 514, Arequipa 04001',
+    updated_at = now()
+where id = 'hotel';
 

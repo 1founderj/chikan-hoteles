@@ -7,7 +7,7 @@
 - [x] Retención exacta de 900 segundos; una retención vencida libera el cupo. Enlace privado inválido no muestra datos.
 - [x] Formulario de eventos guarda la solicitud en `inquiries` y aparece a recepción; el aviso al dueño usa Resend y requiere configurar `RESEND_API_KEY`, `EMAIL_FROM` y `OWNER_EMAIL`.
 - [x] Administrador inicial autorizado: officialfounderjourney@gmail.com. La invitación está en `supabase/migrations/20261229000008_seed_admin_invite.sql`.
-- [x] Datos confirmados: RUC 20455979545, correo de recepción chikanhoteles@gmail.com y aforo del salón de eventos de 40 personas.
+- [x] Datos confirmados: dirección C. la Merced 514, Arequipa 04001; RUC 20455979545; correo de recepción chikanhoteles@gmail.com; aforo del salón de eventos de 40 personas.
 - [x] Pasarelas definidas: Izipay (cuenta disponible) y Culqi, con montos en soles y dólares. Izipay queda como pasarela por defecto.
 
 ## Espera datos o acceso externo

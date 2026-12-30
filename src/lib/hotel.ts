@@ -3,6 +3,8 @@ export type Locale = 'es' | 'en';
 export const language = (value: string): Locale => value === 'en' ? 'en' : 'es';
 export const tr = (locale: Locale, es: string, en: string) => locale === 'es' ? es : en;
 export const whatsapp = 'https://wa.me/51958344910';
+export const hotelAddress = 'C. la Merced 514, Arequipa 04001';
+export const hotelCoordinates = { lat: -16.404678, lng: -71.539592 };
 export const searchSchema = z.object({ arrival: z.string().optional(), departure: z.string().optional(), guests: z.number().default(2).catch(2), room: z.string().optional() });
 export const gallerySchema = z.object({ area: z.string().default('todos').catch('todos') });
 export const money = (cents: number, currency: string, locale: Locale) => new Intl.NumberFormat(locale === 'es' ? 'es-PE' : 'en-US', { style: 'currency', currency }).format(cents / 100);

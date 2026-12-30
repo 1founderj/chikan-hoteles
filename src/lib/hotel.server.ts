@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import { HOTEL_SEED_PHOTOS, HOTEL_SEED_ROOMS } from './hotel-photo-seed';
+import { hotelAddress } from './hotel';
 
 type PublicRoom = Database['public']['Tables']['room_types']['Row'];
 type PublicPhoto = Pick<Database['public']['Tables']['photos']['Row'], 'id' | 'room_type_id' | 'area' | 'storage_path' | 'alt_es' | 'alt_en' | 'sort_order'> & { url: string };
@@ -59,7 +60,7 @@ function previewHotel(): PublicHotel {
     terms_en: '',
     privacy_es: '',
     privacy_en: '',
-    address: '',
+    address: hotelAddress,
     legal_name: '',
     ruc: '20455979545',
     reception_email: 'chikanhoteles@gmail.com',
