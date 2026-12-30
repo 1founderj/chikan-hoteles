@@ -1,0 +1,2 @@
+drop policy if exists "Published hotel photos can be read" on storage.objects;
+create policy "Admin reads hotel photos" on storage.objects for select to authenticated using (bucket_id = 'photos' and (select public.is_admin()));

@@ -1,0 +1,14 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { FileText, ArrowUpRight } from 'lucide-react';
+import { hotelQuery } from '@/lib/hotel.query';
+import { type Locale, tr, whatsapp } from '@/lib/hotel';
+import { SectionTitle } from './ui';
+export type LegalKind='terminos'|'cancelacion'|'privacidad'|'reclamaciones';
+export function Legal({locale,kind}:{locale:Locale;kind:LegalKind}) {
+ const {data:hotel}=useSuspenseQuery(hotelQuery());
+ const titles={terminos:tr(locale,'Términos y condiciones','Terms & conditions'),cancelacion:tr(locale,'Política de cancelación','Cancellation policy'),privacidad:tr(locale,'Privacidad y protección de datos','Privacy & data protection'),reclamaciones:tr(locale,'Libro de Reclamaciones','Complaints Book')};
+ const settings=hotel.settings;
+ const content=kind==='terminos'?tr(locale,settings.terms_es,settings.terms_en):kind==='cancelacion'?tr(locale,settings.cancellation_es,settings.cancellation_en):kind==='privacidad'?tr(locale,settings.privacy_es,settings.privacy_en):'';
+ return <div className="page-container legal-page"><SectionTitle locale={locale} eyebrow={tr(locale,'INFORMACIÓN PARA TU ESTANCIA','INFORMATION FOR YOUR STAY')} title={titles[kind]}/>{content?<div className="legal-content">{content.split('\n').map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>:<div className="legal-pending"><FileText size={32} strokeWidth={1}/><h2>{tr(locale,'Información en preparación.','Information in preparation.')}</h2><p>{tr(locale,kind==='reclamaciones'?`El Libro de Reclamaciones en línea requiere confirmar la razón social y el procedimiento de atención. RUC: ${settings.ruc||'por confirmar'}. Correo: ${settings.reception_email||'por confirmar'}. Por ahora, solicita a recepción el libro del establecimiento.`:'Este documento será publicado cuando el hotel confirme sus políticas y datos legales. No se aceptan pagos en línea mientras esta información esté pendiente.',kind==='reclamaciones'?`The online Complaints Book requires confirmation of the hotel’s legal name and complaints procedure. Tax ID: ${settings.ruc||'to be confirmed'}. Email: ${settings.reception_email||'to be confirmed'}. For now, ask reception for the establishment’s complaints book.`:'This document will be published once the hotel confirms its policies and legal details. Online payments are not accepted while this information is pending.')}</p><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">{tr(locale,'Consultar con recepción','Contact reception')}<ArrowUpRight size={18}/></a></div>}<div className="legal-links">{(['terminos','cancelacion','privacidad','reclamaciones'] as const).filter(k=>k!==kind).map(k=><Link key={k} to={`/$lang/${k}`} params={{lang:locale}}>{titles[k]}<ArrowUpRight size={16}/></Link>)}</div></div>;
+}

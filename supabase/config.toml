@@ -1,0 +1,3 @@
+# Supabase CLI project name for local work.
+# For a hosted project link it with: supabase link --project-ref <project-ref>
+project_id = "chikan-hoteles"
