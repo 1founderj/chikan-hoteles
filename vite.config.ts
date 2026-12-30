@@ -6,7 +6,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig(({ command }) => {
-  const nitroPreset = process.env["NITRO_PRESET"] || process.env["SERVER_PRESET"] || "node-server";
+  const nitroPreset = process.env["NITRO_PRESET"] || process.env["SERVER_PRESET"] || (process.env["VERCEL"] ? "vercel" : "node-server");
   return {
     css: { transformer: "lightningcss" },
     resolve: {
