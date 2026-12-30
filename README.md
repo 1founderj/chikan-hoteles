@@ -71,6 +71,12 @@ bun run start
 
 El servidor por defecto es Node (`node-server`). Si despliegas en otra plataforma, puedes definir `NITRO_PRESET` (por ejemplo `cloudflare-module`) antes de compilar. Configura las mismas variables de `.env.example` en el entorno de producción.
 
+## Despliegue en Vercel
+
+- `vercel.json` deja el framework y el Output Directory en `null` para que Vercel use el Build Output API que Nitro genera en `.vercel/output`.
+- El preset de Nitro cambia automáticamente a `vercel` cuando Vercel define `VERCEL=1`; no configures el Output Directory como `dist`.
+- Carga las variables de `.env.example` en Vercel (Production y Preview). Sin ellas la web pública usa el catálogo de vista previa, pero el panel, la base de datos y las reservas persistentes no funcionan.
+
 ## Estado actual
 
 - Web bilingüe, panel, roles, retenciones y lógica de disponibilidad implementados.
