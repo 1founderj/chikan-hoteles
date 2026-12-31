@@ -52,7 +52,7 @@ function previewHotel(): PublicHotel {
   }));
   const settings: PublicSettings = {
     id: 'hotel',
-    bookings_enabled: false,
+    bookings_enabled: true,
     tax_exemption_enabled: false,
     tax_rate: 0.18,
     cancellation_es: '',

@@ -255,8 +255,11 @@
 .room-gallery-main{width:100%;height:auto;min-height:420px;max-height:620px;object-fit:cover;border-radius:24px}
 .room-gallery-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
 .room-gallery-thumbs img{width:100%;height:130px;object-fit:cover;border-radius:16px;display:block}
-.experience-photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem}
-.experience-photo-strip img{width:100%;height:160px;object-fit:cover;border-radius:18px;display:block}
+.experience-photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-top:1rem}
+.experience-photo-strip button{padding:0;border:0;background:none;border-radius:18px;overflow:hidden;cursor:zoom-in;display:block}
+.experience-photo-strip button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.experience-photo-strip img{width:100%;height:160px;object-fit:cover;border-radius:18px;display:block;transition:transform .4s ease}
+.experience-photo-strip button:hover img{transform:scale(1.04)}
 @media(max-width:680px){.room-gallery-thumbs{grid-template-columns:repeat(2,1fr)}.experience-photo-strip{grid-template-columns:repeat(2,1fr)}.room-card-photo{height:240px}}
 
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 36%}
@@ -300,3 +303,108 @@
 .tour-booking-summary strong{font-size:1.35rem}
 .tour-booking-summary small{color:var(--muted-foreground);font-size:.78rem}
 @media(max-width:980px){.tour-detail-grid{grid-template-columns:1fr}}
+
+/* --- Galería de habitación y visor de fotos --- */
+.room-gallery-main-button{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in;border-radius:24px;overflow:hidden}
+.room-gallery-main-button .room-gallery-main{display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.room-gallery-main-button:hover .room-gallery-main,.room-gallery-main-button:focus-visible .room-gallery-main{transform:scale(1.02)}
+.room-gallery-main-button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.room-gallery-zoom{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .8rem;border-radius:999px;background:rgba(15,15,15,.72);color:#fff;font-size:.78rem;backdrop-filter:blur(6px)}
+.room-gallery-thumbs button{padding:0;border:2px solid transparent;border-radius:16px;background:none;overflow:hidden;cursor:zoom-in;transition:border-color .25s ease,transform .25s ease}
+.room-gallery-thumbs button:hover{transform:translateY(-2px)}
+.room-gallery-thumbs button.selected{border-color:var(--primary)}
+.room-gallery-thumbs button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.room-gallery-thumbs button img{display:block;width:100%;height:130px;object-fit:cover;pointer-events:none}
+.lightbox-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lightbox-nav-prev{left:10px}
+.lightbox-nav-next{right:10px}
+.lightbox-thumbs{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;max-width:100%}
+.gallery-lightbox .lightbox-thumbs button{width:64px;height:48px;padding:0;border-radius:10px;overflow:hidden;opacity:.55;border:2px solid transparent}
+.gallery-lightbox .lightbox-thumbs button.selected{opacity:1;border-color:#fff}
+.gallery-lightbox .lightbox-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;max-height:none}
+.gallery-lightbox button:disabled{opacity:.35;cursor:default}
+@media(max-width:860px){.lightbox-nav{display:none}.gallery-lightbox img{max-height:62vh}.gallery-lightbox .lightbox-thumbs button{width:52px;height:40px}}
+
+/* --- Reserva directa y pago --- */
+.hotel-payment-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.hotel-payment-head strong{font-size:1.7rem;line-height:1}
+.hotel-payment select{width:100%;padding:.75rem 1rem;border:1px solid var(--input);border-radius:12px;background:var(--background);color:var(--foreground)}
+.hotel-payment-note{display:flex;align-items:center;gap:.4rem}
+.booking-panel{max-width:760px;margin:2.5rem auto 0}
+.booking-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.booking-panel-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1;margin:.25rem 0 0}
+.booking-facts{display:flex;flex-wrap:wrap;gap:1rem;color:var(--muted-foreground);font-size:.9rem}
+.booking-facts span{display:inline-flex;align-items:center;gap:.45rem}
+.booking-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:0}
+.booking-summary>div{display:grid;gap:.3rem}
+.booking-summary dt{font-size:.72rem;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.06em}
+.booking-summary dd{margin:0;font-weight:600}
+.booking-success{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;border-radius:18px;background:color-mix(in oklab,var(--primary) 12%,var(--card));border:1px solid color-mix(in oklab,var(--primary) 35%,var(--border))}
+.booking-success svg{flex:none;color:var(--primary)}
+.booking-success h3{margin:0 0 .35rem;font-size:1.3rem}
+.booking-success p{margin:0;color:var(--muted-foreground);line-height:1.6}
+.booking-hold{display:flex;align-items:center;gap:.45rem;font-size:.88rem;color:var(--muted-foreground)}
+.status-confirmed{background:color-mix(in oklab,var(--primary) 18%,var(--card))}
+.status-held,.status-payment_pending{background:#fef3c7;color:#92400e}
+.status-expired,.status-cancelled,.status-failed{background:#fee2e2;color:#991b1b}
+@media(max-width:680px){.booking-panel-head{flex-direction:column}.hotel-payment-head strong{font-size:1.45rem}}
+
+/* --- Habitación elegida durante la reserva --- */
+.reservation-selected-room{display:flex;flex-direction:column;gap:.35rem;margin-top:1.5rem;padding:1.25rem 1.5rem;border:1px solid var(--border);border-radius:20px;background:var(--card)}
+.reservation-selected-room span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-foreground)}
+.reservation-selected-room strong{font-size:1.5rem;line-height:1.1}
+.reservation-selected-room p{margin:0;color:var(--muted-foreground);font-size:.9rem}
+.reservation-focus{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding:.9rem 1.2rem;border-radius:16px;background:var(--secondary)}
+.reservation-focus p{margin:0}
+.reservation-focus p span{color:var(--muted-foreground);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-right:.4rem}
+
+/* --- Habitación Familiar: solo WhatsApp --- */
+.familiar-whatsapp{display:flex;flex-direction:column;gap:.85rem;padding:1.2rem 1.3rem;border:1px solid #f0c36a;border-radius:20px;background:#fff8ea;color:#4a3410}
+.familiar-whatsapp-head{display:flex;gap:.7rem;align-items:flex-start}
+.familiar-whatsapp-head>svg{flex:none;color:#b45309;margin-top:.15rem}
+.familiar-whatsapp-head .eyebrow{margin:0 0 .2rem;font-size:.68rem;color:#b45309}
+.familiar-whatsapp-head strong{display:block;font-size:1.05rem;line-height:1.25;color:#3f2d0a}
+.familiar-whatsapp p{margin:0;font-size:.88rem;line-height:1.6;color:#5b4420}
+.familiar-whatsapp-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:end}
+.familiar-whatsapp-form label{display:grid;gap:.35rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#7c5e2a}
+.familiar-whatsapp-form input,.familiar-whatsapp-guests [role="combobox"]{width:100%;padding:.7rem .85rem;border:1px solid #e3c58f;border-radius:12px;background:#fffdf8;color:#3f2d0a;font-size:.9rem}
+.familiar-whatsapp-guests{display:grid;gap:.35rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#7c5e2a}
+.familiar-whatsapp-form .button-primary,.familiar-whatsapp .button-primary{grid-column:1/-1;justify-self:start;background:#b45309;color:#fff}
+.familiar-whatsapp .button-primary:hover{background:#92400e}
+.familiar-whatsapp.compact{gap:.65rem}
+.familiar-whatsapp .form-error{grid-column:1/-1;color:#b91c1c}
+@media(max-width:680px){.familiar-whatsapp-form{grid-template-columns:1fr}}
+
+.room-whatsapp-badge{display:inline-flex;align-items:center;gap:.35rem;width:fit-content;padding:.28rem .65rem;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+
+/* --- Terraza: álbum moderno y modalidades de reserva --- */
+.experience-cover-button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:28px;overflow:hidden}
+.experience-cover-button .experience-wide{display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.experience-cover-button:hover .experience-wide{transform:scale(1.015)}
+.experience-cover-button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.experience-photo-strip.many{grid-template-columns:repeat(4,1fr)}
+.booking-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:.25rem 0 .5rem}
+.booking-mode button{display:flex;flex-direction:column;gap:.25rem;text-align:left;padding:.9rem 1rem;border:1px solid var(--border);border-radius:16px;background:var(--card);color:inherit;cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.booking-mode button:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--primary) 45%,var(--border))}
+.booking-mode button.selected{border-color:var(--primary);box-shadow:0 14px 30px -22px var(--primary);background:color-mix(in oklab,var(--primary) 8%,var(--card))}
+.booking-mode button strong{font-size:.95rem;line-height:1.2}
+.booking-mode button span{font-size:.78rem;color:var(--muted-foreground);line-height:1.35}
+.space-only{display:flex;flex-direction:column;gap:.85rem;padding:1.1rem 1.2rem;border:1px solid #f0c36a;border-radius:18px;background:#fff8ea}
+.space-only h4{margin:0;font-size:1.15rem;color:#3f2d0a}
+.space-only p{margin:0;color:#5b4420;font-size:.9rem;line-height:1.55}
+.space-only .button-primary{justify-self:start;background:#b45309;color:#fff}
+.space-only .button-primary:hover{background:#92400e}
+@keyframes lightboxPhotoIn{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:none}}
+.gallery-lightbox img{animation:lightboxPhotoIn .35s ease both}
+@media(max-width:680px){.booking-mode{grid-template-columns:1fr}.experience-photo-strip.many{grid-template-columns:repeat(2,1fr)}}
+
+/* --- Terraza: cálculo de entrada y consumo --- */
+.booking-mode.small button{padding:.75rem .85rem}
+.terrace-price{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;padding:1rem 1.15rem;border-radius:16px;border:1px solid color-mix(in oklab,var(--primary) 30%,var(--border));background:var(--secondary)}
+.terrace-price>div{display:flex;flex-direction:column;gap:.15rem}
+.terrace-price span{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted-foreground)}
+.terrace-price strong{font-size:1.7rem;line-height:1.05}
+.terrace-price small{max-width:360px;color:var(--muted-foreground);font-size:.8rem;line-height:1.45}
+@media(max-width:680px){.terrace-price strong{font-size:1.4rem}}

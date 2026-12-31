@@ -2,7 +2,9 @@
 // Siguen disponibles en las fichas de habitaciones y espacios.
 // Si añades fotos nuevas al panel, se mostrarán salvo que agregues su storage_path aquí.
 export const GALLERY_HIDDEN_PATHS = new Set([
-  'hotel/seed/habitaciones/habitacion-2/IMG_7116.webp', // habitacion -/IMG_7116.JPG · 1067x1600 · vertical
+  'hotel/seed/habitaciones/habitacion-2/bano-1.webp', // habitacion doble/bano1.webp · 864x1152 · vertical
+  'hotel/seed/habitaciones/habitacion-2/bano-2.webp', // habitacion doble/bano2.webp · 864x1152 · vertical
+  'hotel/seed/habitaciones/habitacion-2/bano-3.webp', // habitacion doble/bano3.webp · 864x1152 · vertical
   'hotel/seed/habitaciones/habitacion-3/IMG_7107.webp', // habitacion --/IMG_7107.JPG · 1067x1600 · vertical
   'hotel/seed/habitaciones/habitacion-3/IMG_7109.webp', // habitacion --/IMG_7109.JPG · 1067x1600 · vertical
   'hotel/seed/habitaciones/habitacion-5/IMG_7146.webp', // habitacion ----/IMG_7146.JPG · 1067x1600 · vertical
@@ -34,10 +36,8 @@ export const GALLERY_HIDDEN_PATHS = new Set([
   'hotel/seed/habitaciones/habitacion-17/IMG_7276.webp', // habitacion 19/IMG_7276.JPG · 1600x1067 · desenfocada
   'hotel/seed/habitaciones/habitacion-17/IMG_7277.webp', // habitacion 19/IMG_7277.JPG · 1600x1067 · desenfocada
   'hotel/seed/habitaciones/habitacion-17/IMG_7280.webp', // habitacion 19/IMG_7280.JPG · 1067x1600 · vertical
-  'hotel/seed/habitaciones/habitacion-18/IMG_7284.webp', // habitacion 20/IMG_7284.JPG · 1600x1067 · desenfocada
-  'hotel/seed/habitaciones/habitacion-18/IMG_7291.webp', // habitacion 20/IMG_7291.JPG · 1600x1067 · desenfocada
-  'hotel/seed/habitaciones/habitacion-18/IMG_7292.webp', // habitacion 20/IMG_7292.JPG · 1600x1067 · desenfocada
-  'hotel/seed/habitaciones/habitacion-18/IMG_7289.webp', // habitacion 20/IMG_7289.JPG · 1600x1067 · desenfocada
+  'hotel/seed/habitaciones/habitacion-18/familiar-4.webp', // habitacion familiar/4.webp · 864x1152 · vertical
+  'hotel/seed/habitaciones/habitacion-18/familiar-5.webp', // habitacion familiar/5.webp · 864x1152 · vertical
   'hotel/seed/habitaciones/habitacion-19/IMG_7298.webp', // habitacion 21/IMG_7298.JPG · 1600x1067 · desenfocada
   'hotel/seed/habitaciones/habitacion-19/IMG_7300.webp', // habitacion 21/IMG_7300.JPG · 1600x1067 · desenfocada
   'hotel/seed/habitaciones/habitacion-19/IMG_7306.webp', // habitacion 21/IMG_7306.JPG · 1067x1600 · vertical
@@ -49,6 +49,6 @@ export const GALLERY_HIDDEN_PATHS = new Set([
   'hotel/seed/casona/IMG_7215.webp', // IMG_7215.JPG · 1600x1067 · desenfocada
   'hotel/seed/casona/IMG_7219.webp', // IMG_7219.JPG · 1600x1067 · desenfocada
   'hotel/seed/casona/IMG_7228.webp', // IMG_7228.JPG · 1600x1067 · desenfocada
-  'hotel/seed/terraza/IMG_7420.webp', // IMG_7420.JPG · 1600x1067 · desenfocada
-  'hotel/seed/terraza/IMG_7427.webp', // IMG_7427.JPG · 1067x1600 · vertical
+  'hotel/seed/terraza/terraza-3.webp', // terraza-nuevas/2.webp · 831x1248 · vertical
+  'hotel/seed/terraza/terraza-8.webp', // terraza-nuevas/11.webp · 829x1248 · vertical
 ]);

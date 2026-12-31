@@ -1,8 +1,9 @@
 import { publicClient } from './hotel.server';
-import { stayNights,priceWithTax } from './hotel';
+import { stayNights,priceWithTax,isWhatsAppOnlyRoom } from './hotel';
 export async function quoteStay(id:string,arrival:string,departure:string,guests:number,country:string,isWeb:boolean){
  const nights=stayNights(arrival,departure);const db=publicClient();
  const {data:room,error}=await db.from('room_types').select('*').eq('id',id).single();if(error||!room)throw new Error('Habitación no disponible.');
+ if(isWhatsAppOnlyRoom(room.slug))throw new Error('La Habitación Familiar se consulta y confirma por WhatsApp porque contamos con pocas unidades familiares.');
  if(room.max_guests<guests)throw new Error('La habitación no admite esa cantidad de huéspedes.');
  const {data:settings,error:settingsError}=await db.from('hotel_settings').select('bookings_enabled,tax_exemption_enabled,tax_rate,cancellation_es,terms_es').eq('id','hotel').single();if(settingsError||!settings)throw new Error('Configuración no disponible.');
  if(isWeb&&(!settings.bookings_enabled||!settings.terms_es||!settings.cancellation_es))throw new Error('Las reservas en línea todavía no están habilitadas.');

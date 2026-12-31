@@ -1,3 +1,5 @@
+import { terraceEntryRate, terraceEntryTotal, terraceHours } from './terrace';
+
 export type ExperienceReservationInput = {
   service: 'event' | 'rooftop';
   date: string;
@@ -10,6 +12,9 @@ export type ExperienceReservationInput = {
   phone: string;
   company: string;
   notes: string;
+  startTime?: string | undefined;
+  hours?: number | undefined;
+  drinkMode?: 'bar' | 'own' | undefined;
 };
 
 export type ExperienceReservationResult = {
@@ -30,6 +35,29 @@ export async function createExperienceReservation(input: ExperienceReservationIn
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
   if (input.date < today) throw new Error('Elige una fecha a partir de hoy.');
   if (input.people > 40) throw new Error('El espacio admite hasta 40 personas por reserva.');
+  const schedule = input.service === 'rooftop' && input.startTime
+    ? terraceHours(input.startTime, input.hours ?? 0)
+    : null;
+  if (input.service === 'rooftop' && !schedule) {
+    throw new Error('La terraza se reserva entre las 09:00 y las 22:00, con un máximo de 5 horas por reserva.');
+  }
+  if (input.service === 'rooftop' && !input.drinkMode) {
+    throw new Error('Elige si consumirás del bar o si traes tu propia bebida.');
+  }
+  const amountCents = input.service === 'rooftop'
+    ? input.drinkMode === 'own'
+      ? terraceEntryTotal(input.people)
+      : 0
+    : null;
+  const drinkNote = input.service === 'rooftop' && input.drinkMode
+    ? input.drinkMode === 'own'
+      ? `Entrada con bebida propia: ${input.people} × S/ ${(terraceEntryRate(input.people) / 100).toFixed(2)} = S/ ${((amountCents ?? 0) / 100).toFixed(2)}. Incluye 1 drink de cortesía por persona.`
+      : 'Consumo del bar: entrada gratuita. Incluye 1 drink de cortesía por persona; el consumo del bar se paga en el lugar.'
+    : '';
+  const scheduleNote = schedule && input.startTime && input.hours
+    ? `Horario terraza: ${input.startTime}–${schedule.endLabel} (${input.hours} h).`
+    : '';
+  const notes = [scheduleNote, drinkNote, input.notes.trim()].filter(Boolean).join('\n').slice(0, 4000);
 
   const code = `E-${crypto.randomUUID().replaceAll('-', '').slice(0, 8).toUpperCase()}`;
   const row = {
@@ -38,7 +66,7 @@ export async function createExperienceReservation(input: ExperienceReservationIn
     reservation_date: input.date,
     people: input.people,
     currency: input.currency,
-    amount_cents: null,
+    amount_cents: amountCents,
     payment_method: input.paymentMethod,
     status: 'payment_pending' as const,
     first_name: input.firstName,
@@ -46,7 +74,7 @@ export async function createExperienceReservation(input: ExperienceReservationIn
     email: input.email,
     phone: input.phone,
     company: input.company,
-    notes: input.notes,
+    notes,
   };
   const result: ExperienceReservationResult = {
     code,
@@ -54,7 +82,7 @@ export async function createExperienceReservation(input: ExperienceReservationIn
     service: input.service,
     paymentMethod: input.paymentMethod,
     currency: input.currency,
-    amountCents: null,
+    amountCents,
     date: input.date,
     people: input.people,
     preview: true,

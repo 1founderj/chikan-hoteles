@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { stayNights, priceWithTax } from './hotel';
+import { stayNights, priceWithTax, isWhatsAppOnlyRoom } from './hotel';
 
 export const readHotel = createServerFn({ method: 'GET' }).handler(async () => {
  const { publicHotel } = await import('./hotel.server');
@@ -11,6 +11,8 @@ export const findRooms = createServerFn({ method: 'GET' }).inputValidator(z.obje
  const { publicHotel, publicClient } = await import('./hotel.server');
  try {
   const nights = stayNights(data.arrival, data.departure);
+  const { previewMode, previewFindRooms } = await import('./preview-booking.server');
+  if (previewMode()) return previewFindRooms({ arrival: data.arrival, departure: data.departure, guests: data.guests, country: data.country });
   const hotel = await publicHotel();
   if (!hotel.settings?.bookings_enabled) return { rooms: [], error: 'NOT_CONFIGURED' };
   const db = publicClient();
@@ -20,6 +22,7 @@ export const findRooms = createServerFn({ method: 'GET' }).inputValidator(z.obje
   if (rateError) throw rateError;
   const result = [];
   for (const room of hotel.rooms) {
+   if (isWhatsAppOnlyRoom(room.slug)) continue;
    const free = available?.find(a => a.room_type_id === room.id)?.available_web ?? 0;
    if (free < 1 || room.max_guests < data.guests) continue;
    let pen = 0, usd: number | null = 0, minNights = room.min_nights;
@@ -52,7 +55,9 @@ export const submitInquiry = createServerFn({ method: 'POST' }).inputValidator(z
  return { ok: true, id, notified: notification.sent };
 });
 
-export const holdRoom=createServerFn({method:'POST'}).inputValidator(z.object({room_type_id:z.uuid(),arrival:z.string(),departure:z.string(),guests:z.number().int().min(1).max(20),first_name:z.string().trim().min(1).max(100),last_name:z.string().trim().min(1).max(100),email:z.email().max(254),phone:z.string().trim().max(40),country:z.string().regex(/^[A-Z]{2}$/),locale:z.enum(['es','en']),terms:z.literal(true),tax_notice:z.boolean(),expected_pen:z.number().int().positive()})).handler(async({data})=>{
+export const holdRoom=createServerFn({method:'POST'}).inputValidator(z.object({room_type_id:z.string().trim().min(1).max(64),arrival:z.string(),departure:z.string(),guests:z.number().int().min(1).max(20),first_name:z.string().trim().min(1).max(100),last_name:z.string().trim().min(1).max(100),email:z.email().max(254),phone:z.string().trim().max(40),country:z.string().regex(/^[A-Z]{2}$/),locale:z.enum(['es','en']),terms:z.literal(true),tax_notice:z.boolean(),expected_pen:z.number().int().positive()})).handler(async({data})=>{
+ const {previewMode,previewHold}=await import('./preview-booking.server');
+ if(previewMode()) return previewHold(data);
  const {quoteStay}=await import('./booking.server');
  const quote=await quoteStay(data.room_type_id,data.arrival,data.departure,data.guests,data.country,true);
  if(quote.pen.total!==data.expected_pen)throw new Error('La tarifa cambió. Vuelve a buscar disponibilidad.');
@@ -68,10 +73,37 @@ export const holdRoom=createServerFn({method:'POST'}).inputValidator(z.object({r
  return {id:booking.id,code:booking.code,token,expires:booking.hold_expires_at};
 });
 export const readGuestBooking=createServerFn({method:'POST'}).inputValidator(z.object({id:z.uuid(),token:z.string().regex(/^[a-f0-9]{64}$/)})).handler(async({data})=>{
+ const {previewMode,previewRead}=await import('./preview-booking.server');
+ if(previewMode()) return previewRead(data.id,data.token);
  const {tokenHash}=await import('./booking.server');const hash=await tokenHash(data.token);
- const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {data:b,error}=await supabaseAdmin.from('bookings').select('id,code,status,first_name,last_name,check_in,check_out,guests,total_pen_cents,total_usd_cents,hold_expires_at,room_type_id').eq('id',data.id).eq('token_hash',hash).maybeSingle();if(error||!b)return null;
- return {...b,status:(b.status==='held'||b.status==='payment_pending')&&b.hold_expires_at&&Date.parse(b.hold_expires_at)<=Date.now()?'expired':b.status};
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {data:b,error}=await supabaseAdmin.from('bookings').select('id,code,status,first_name,last_name,check_in,check_out,guests,total_pen_cents,total_usd_cents,hold_expires_at,room_type_id,paid_cents,payment_method').eq('id',data.id).eq('token_hash',hash).maybeSingle();if(error||!b)return null;
+ return {...b,status:(b.status==='held'||b.status==='payment_pending')&&b.hold_expires_at&&Date.parse(b.hold_expires_at)<=Date.now()?'expired':b.status,preview:false,demoPayments:process.env['PAYMENT_DEMO']==='1'};
 });
 export const releaseGuestHold=createServerFn({method:'POST'}).inputValidator(z.object({id:z.uuid(),token:z.string().regex(/^[a-f0-9]{64}$/)})).handler(async({data})=>{
+ const {previewMode,previewRelease}=await import('./preview-booking.server');
+ if(previewMode()) return previewRelease(data.id,data.token);
  const {tokenHash}=await import('./booking.server');const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {data:status,error}=await supabaseAdmin.rpc('cancel_guest_booking',{p_id:data.id,p_hash:await tokenHash(data.token)});if(error)throw new Error('No se pudo liberar esta reserva. Contacta con recepción.');return {status};
+});
+export const payGuestBooking=createServerFn({method:'POST'}).inputValidator(z.object({id:z.uuid(),token:z.string().regex(/^[a-f0-9]{64}$/),method:z.enum(['izipay','culqi'])})).handler(async({data})=>{
+ const {previewMode,previewPay}=await import('./preview-booking.server');
+ if(previewMode()) return previewPay(data.id,data.token,data.method);
+ if(process.env['PAYMENT_DEMO']!=='1') throw new Error('El pago en línea con tarjeta todavía no está habilitado. No se realizó ningún cargo y tu habitación sigue retenida.');
+ const {tokenHash}=await import('./booking.server');const hash=await tokenHash(data.token);
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+ const {data:booking,error}=await supabaseAdmin.from('bookings').select('id,status,hold_expires_at,total_pen_cents,total_usd_cents,paid_cents,payment_method,token_hash').eq('id',data.id).eq('token_hash',hash).maybeSingle();
+ if(error||!booking) throw new Error('Este enlace de reserva no es válido.');
+ if(booking.status==='confirmed') return {booking:{...booking,preview:false,demoPayments:true},demo:true};
+ if((booking.status!=='held'&&booking.status!=='payment_pending')||!booking.hold_expires_at||Date.parse(booking.hold_expires_at)<=Date.now()) throw new Error('La retención de la habitación venció. Vuelve a buscar disponibilidad.');
+ if(booking.status==='held'){
+  const {error:startError}=await supabaseAdmin.from('bookings').update({status:'payment_pending',status_note:'Pago iniciado en la web'}).eq('id',data.id);
+  if(startError) throw new Error('No se pudo iniciar el pago de la reserva.');
+ }
+ const {data:updated,error:confirmError}=await supabaseAdmin.from('bookings').update({status:'confirmed',paid_cents:booking.total_pen_cents,payment_method:data.method,status_note:'Pago confirmado en modo de prueba',hold_expires_at:null}).eq('id',data.id).select('id,code,status,first_name,last_name,check_in,check_out,guests,total_pen_cents,total_usd_cents,hold_expires_at,room_type_id,paid_cents,payment_method,email,phone').single();
+ if(confirmError||!updated) throw new Error('No se pudo confirmar la reserva.');
+ try{
+  const {data:roomRow}=await supabaseAdmin.from('room_types').select('name_es').eq('id',updated.room_type_id).maybeSingle();
+  const {sendOwnerEmail}=await import('./email.server');
+  await sendOwnerEmail({subject:`Chikan: nueva reserva confirmada ${updated.code}`,replyTo:updated.email,idempotencyKey:`booking-${updated.id}-confirmed`,text:['Reserva web confirmada (pago en modo de prueba).',`Código: ${updated.code}`,`Habitación: ${roomRow?.name_es ?? updated.room_type_id}`,`Fechas: ${updated.check_in} → ${updated.check_out}`,`Huéspedes: ${updated.guests}`,`Cliente: ${updated.first_name} ${updated.last_name}`,`Correo: ${updated.email}`,`Teléfono: ${updated.phone}`,`Total: S/ ${(updated.total_pen_cents/100).toFixed(2)}`,`Pasarela seleccionada: ${data.method} (sin cargo real)`].join('\n')});
+ }catch(error){console.error('Booking notification failed',error);}
+ return {booking:{...updated,preview:false,demoPayments:true},demo:true};
 });

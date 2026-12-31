@@ -14,6 +14,9 @@ export const createExperienceReservation = createServerFn({ method: 'POST' })
     phone: z.string().trim().max(40).default(''),
     company: z.string().trim().max(160).default(''),
     notes: z.string().trim().max(4000).default(''),
+    startTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+    hours: z.number().int().min(1).max(5).optional(),
+    drinkMode: z.enum(['bar', 'own']).optional(),
   }))
   .handler(async ({ data }) => {
     const { createExperienceReservation: create } = await import('./experience.server');

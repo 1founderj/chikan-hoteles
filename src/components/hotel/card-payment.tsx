@@ -1,7 +1,17 @@
 import { useState, type FormEvent } from 'react';
-import { type Locale, tr } from '@/lib/hotel';
+import { type Locale, tr, money } from '@/lib/hotel';
 
-export function CardPayment({ locale, method, code }: { locale: Locale; method: 'izipay' | 'culqi'; code: string }) {
+export function CardPayment({
+  locale,
+  method,
+  code,
+  amountCents,
+}: {
+  locale: Locale;
+  method: 'izipay' | 'culqi';
+  code: string;
+  amountCents?: number | undefined;
+}) {
   const [message, setMessage] = useState('');
   const provider = method === 'izipay' ? 'Izipay' : 'Culqi';
 
@@ -20,6 +30,11 @@ export function CardPayment({ locale, method, code }: { locale: Locale; method: 
   return (
     <form className="card-payment" onSubmit={handleSubmit} autoComplete="off">
       <h3>{tr(locale, 'Datos de la tarjeta', 'Card details')}</h3>
+      {amountCents !== undefined && (
+        <p>
+          {tr(locale, 'Total a pagar', 'Total to pay')}: <strong>{money(amountCents, 'PEN', locale)}</strong>
+        </p>
+      )}
       <p className="fine-print">
         {tr(locale, 'La pasarela de pago aún no está conectada. No se realizará ningún cargo ni se enviarán los datos de la tarjeta; usa datos de prueba.', 'The payment gateway is not connected yet. No charge will be made and card details will not be sent; use test data.')}
       </p>

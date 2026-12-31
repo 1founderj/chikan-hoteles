@@ -264,34 +264,64 @@ export const HOTEL_SEED_PHOTOS: HotelSeedPhoto[] = [
     "source": "habitacion/IMG_7199.JPG"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-2/IMG_7111.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-2/IMG_7111.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-2/doble-1.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/doble-1.webp",
     "area": "habitaciones",
     "room": 2,
-    "altEs": "Habitación Doble",
-    "altEn": "Double Room",
+    "altEs": "Habitación Doble · dos camas",
+    "altEn": "Double Room · two beds",
     "sortOrder": 1,
-    "source": "habitacion -/IMG_7111.JPG"
+    "source": "habitacion doble/doble 1.webp"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-2/IMG_7112.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-2/IMG_7112.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-2/doble-2.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/doble-2.webp",
     "area": "habitaciones",
     "room": 2,
     "altEs": "Habitación Doble",
     "altEn": "Double Room",
     "sortOrder": 2,
-    "source": "habitacion -/IMG_7112.JPG"
+    "source": "habitacion doble/doble 2.webp"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-2/IMG_7116.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-2/IMG_7116.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-2/doble-3.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/doble-3.webp",
     "area": "habitaciones",
     "room": 2,
-    "altEs": "Habitación Doble",
-    "altEn": "Double Room bathroom",
+    "altEs": "Habitación Doble · dos camas",
+    "altEn": "Double Room · two beds",
     "sortOrder": 3,
-    "source": "habitacion -/IMG_7116.JPG"
+    "source": "habitacion doble/doble 3.webp"
+  },
+  {
+    "src": "/hotel-photos/habitaciones/habitacion-2/bano-1.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/bano-1.webp",
+    "area": "habitaciones",
+    "room": 2,
+    "altEs": "Baño de la Habitación Doble",
+    "altEn": "Double Room bathroom",
+    "sortOrder": 4,
+    "source": "habitacion doble/bano1.webp"
+  },
+  {
+    "src": "/hotel-photos/habitaciones/habitacion-2/bano-2.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/bano-2.webp",
+    "area": "habitaciones",
+    "room": 2,
+    "altEs": "Baño de la Habitación Doble",
+    "altEn": "Double Room bathroom",
+    "sortOrder": 5,
+    "source": "habitacion doble/bano2.webp"
+  },
+  {
+    "src": "/hotel-photos/habitaciones/habitacion-2/bano-3.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-2/bano-3.webp",
+    "area": "habitaciones",
+    "room": 2,
+    "altEs": "Baño de la Habitación Doble",
+    "altEn": "Double Room bathroom",
+    "sortOrder": 6,
+    "source": "habitacion doble/bano3.webp"
   },
   {
     "src": "/hotel-photos/habitaciones/habitacion-3/IMG_7106.webp",
@@ -854,44 +884,64 @@ export const HOTEL_SEED_PHOTOS: HotelSeedPhoto[] = [
     "source": "habitacion 19/IMG_7280.JPG"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-18/IMG_7284.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-18/IMG_7284.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-1.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-1.webp",
     "area": "habitaciones",
     "room": 5,
-    "altEs": "Habitación Familiar",
-    "altEn": "Family Room",
+    "altEs": "Habitación Familiar · tres camas",
+    "altEn": "Family Room · three beds",
     "sortOrder": 1,
-    "source": "habitacion 20/IMG_7284.JPG"
+    "source": "habitacion familiar/1.webp"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-18/IMG_7291.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-18/IMG_7291.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-2.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-2.webp",
     "area": "habitaciones",
     "room": 5,
-    "altEs": "Habitación Familiar",
-    "altEn": "Family Room",
+    "altEs": "Habitación Familiar · tres camas",
+    "altEn": "Family Room · three beds",
     "sortOrder": 2,
-    "source": "habitacion 20/IMG_7291.JPG"
+    "source": "habitacion familiar/2.webp"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-18/IMG_7292.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-18/IMG_7292.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-3.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-3.webp",
     "area": "habitaciones",
     "room": 5,
-    "altEs": "Habitación Familiar",
-    "altEn": "Family Room",
+    "altEs": "Habitación Familiar · tres camas",
+    "altEn": "Family Room · three beds",
     "sortOrder": 3,
-    "source": "habitacion 20/IMG_7292.JPG"
+    "source": "habitacion familiar/3.webp"
   },
   {
-    "src": "/hotel-photos/habitaciones/habitacion-18/IMG_7289.webp",
-    "storagePath": "hotel/seed/habitaciones/habitacion-18/IMG_7289.webp",
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-4.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-4.webp",
     "area": "habitaciones",
     "room": 5,
-    "altEs": "Habitación Familiar",
-    "altEn": "Family Room bathroom",
+    "altEs": "Habitación Familiar · detalle de las camas",
+    "altEn": "Family Room bed detail",
     "sortOrder": 4,
-    "source": "habitacion 20/IMG_7289.JPG"
+    "source": "habitacion familiar/4.webp"
+  },
+  {
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-5.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-5.webp",
+    "area": "habitaciones",
+    "room": 5,
+    "altEs": "Baño de la Habitación Familiar",
+    "altEn": "Family Room bathroom",
+    "sortOrder": 5,
+    "source": "habitacion familiar/5.webp"
+  },
+  {
+    "src": "/hotel-photos/habitaciones/habitacion-18/familiar-6.webp",
+    "storagePath": "hotel/seed/habitaciones/habitacion-18/familiar-6.webp",
+    "area": "habitaciones",
+    "room": 5,
+    "altEs": "Escritorio y espejo de la Habitación Familiar",
+    "altEn": "Family Room desk and mirror",
+    "sortOrder": 6,
+    "source": "habitacion familiar/6.webp"
   },
   {
     "src": "/hotel-photos/habitaciones/habitacion-19/IMG_7298.webp",
@@ -1134,323 +1184,133 @@ export const HOTEL_SEED_PHOTOS: HotelSeedPhoto[] = [
     "source": "IMG_7228.JPG"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7332.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7332.webp",
+    "src": "/hotel-photos/eventos/evento-1.webp",
+    "storagePath": "hotel/seed/eventos/evento-1.webp",
     "area": "eventos",
     "room": null,
-    "altEs": "Sala de convenciones",
-    "altEn": "Convention hall",
+    "altEs": "Sala de convenciones con montaje de boda",
+    "altEn": "Convention hall set up for a wedding",
     "sortOrder": 1,
-    "source": "IMG_7332.JPG"
+    "source": "sala de convenciones/1.webp"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7333.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7333.webp",
+    "src": "/hotel-photos/eventos/evento-2.webp",
+    "storagePath": "hotel/seed/eventos/evento-2.webp",
     "area": "eventos",
     "room": null,
-    "altEs": "Sala de convenciones con ventanales",
-    "altEn": "Convention hall with large windows",
+    "altEs": "Cóctel en la sala de convenciones",
+    "altEn": "Cocktail reception in the convention hall",
     "sortOrder": 2,
-    "source": "IMG_7333.JPG"
+    "source": "sala de convenciones/2.webp"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7334.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7334.webp",
+    "src": "/hotel-photos/eventos/evento-3.webp",
+    "storagePath": "hotel/seed/eventos/evento-3.webp",
     "area": "eventos",
     "room": null,
-    "altEs": "Ventanales de la sala de convenciones",
-    "altEn": "Windows of the convention hall",
+    "altEs": "Sala de convenciones decorada para un baby shower",
+    "altEn": "Convention hall decorated for a baby shower",
     "sortOrder": 3,
-    "source": "IMG_7334.JPG"
+    "source": "sala de convenciones/3.webp"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7336.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7336.webp",
+    "src": "/hotel-photos/eventos/evento-4.webp",
+    "storagePath": "hotel/seed/eventos/evento-4.webp",
     "area": "eventos",
     "room": null,
-    "altEs": "Acceso a la sala de convenciones",
-    "altEn": "Convention hall entrance",
+    "altEs": "Exposición de arte en la sala de convenciones",
+    "altEn": "Art exhibition in the convention hall",
     "sortOrder": 4,
-    "source": "IMG_7336.JPG"
+    "source": "sala de convenciones/4.webp"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7337.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7337.webp",
+    "src": "/hotel-photos/eventos/evento-5.webp",
+    "storagePath": "hotel/seed/eventos/evento-5.webp",
     "area": "eventos",
     "room": null,
-    "altEs": "Interior de la sala de convenciones",
-    "altEn": "Inside the convention hall",
+    "altEs": "Sala de convenciones con exposición de arte y sillas",
+    "altEn": "Convention hall with an art exhibition and seating",
     "sortOrder": 5,
-    "source": "IMG_7337.JPG"
+    "source": "sala de convenciones/5.webp"
   },
   {
-    "src": "/hotel-photos/eventos/IMG_7340.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7340.webp",
-    "area": "eventos",
-    "room": null,
-    "altEs": "Vistas de la sala de convenciones",
-    "altEn": "Views from the convention hall",
-    "sortOrder": 6,
-    "source": "IMG_7340.JPG"
-  },
-  {
-    "src": "/hotel-photos/eventos/IMG_7341.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7341.webp",
-    "area": "eventos",
-    "room": null,
-    "altEs": "Sala de convenciones · ambiente",
-    "altEn": "Convention hall · space",
-    "sortOrder": 7,
-    "source": "IMG_7341.JPG"
-  },
-  {
-    "src": "/hotel-photos/eventos/IMG_7342.webp",
-    "storagePath": "hotel/seed/eventos/IMG_7342.webp",
-    "area": "eventos",
-    "room": null,
-    "altEs": "Sala de convenciones · detalle",
-    "altEn": "Convention hall · detail",
-    "sortOrder": 8,
-    "source": "IMG_7342.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7101.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7101.webp",
+    "src": "/hotel-photos/terraza/terraza-1.webp",
+    "storagePath": "hotel/seed/terraza/terraza-1.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Terraza con mesas y sombrillas",
-    "altEn": "Rooftop with tables and umbrellas",
+    "altEs": "Piscina y terraza de Chikan Hoteles con vista a Arequipa",
+    "altEn": "Chikan Hoteles pool and rooftop with Arequipa views",
     "sortOrder": 1,
-    "source": "IMG_7101.JPG"
+    "source": "terraza-nuevas/3.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7103.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7103.webp",
+    "src": "/hotel-photos/terraza/terraza-2.webp",
+    "storagePath": "hotel/seed/terraza/terraza-2.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Terraza de Chikan Hoteles",
-    "altEn": "Chikan Hoteles rooftop",
+    "altEs": "Terraza de Chikan Hoteles con carpas, mesas y sillones",
+    "altEn": "Chikan Hoteles rooftop with canopies, tables and lounge seating",
     "sortOrder": 2,
-    "source": "IMG_7103.JPG"
+    "source": "terraza-nuevas/1.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7350.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7350.webp",
+    "src": "/hotel-photos/terraza/terraza-3.webp",
+    "storagePath": "hotel/seed/terraza/terraza-3.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Zona de estar en la terraza",
-    "altEn": "Rooftop lounge area",
+    "altEs": "Sillones de la terraza con vista al Misti",
+    "altEn": "Rooftop lounge seating with Misti views",
     "sortOrder": 3,
-    "source": "IMG_7350.JPG"
+    "source": "terraza-nuevas/2.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7352.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7352.webp",
+    "src": "/hotel-photos/terraza/terraza-4.webp",
+    "storagePath": "hotel/seed/terraza/terraza-4.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Solárium de la terraza",
-    "altEn": "Rooftop sun deck",
+    "altEs": "Mesa y aparador de la terraza",
+    "altEn": "Rooftop table and sideboard",
     "sortOrder": 4,
-    "source": "IMG_7352.JPG"
+    "source": "terraza-nuevas/4.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7353.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7353.webp",
+    "src": "/hotel-photos/terraza/terraza-5.webp",
+    "storagePath": "hotel/seed/terraza/terraza-5.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Solárium con vista a la ciudad",
-    "altEn": "Sun deck with city views",
+    "altEs": "Sombrilla y vista al Misti desde la terraza",
+    "altEn": "Umbrella and Misti view from the rooftop",
     "sortOrder": 5,
-    "source": "IMG_7353.JPG"
+    "source": "terraza-nuevas/5.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7361.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7361.webp",
+    "src": "/hotel-photos/terraza/terraza-6.webp",
+    "storagePath": "hotel/seed/terraza/terraza-6.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Zona de lounge en la terraza",
-    "altEn": "Rooftop lounge",
+    "altEs": "Solárium de la terraza con tumbonas",
+    "altEn": "Rooftop sun deck with loungers",
     "sortOrder": 6,
-    "source": "IMG_7361.JPG"
+    "source": "terraza-nuevas/6.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7365.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7365.webp",
+    "src": "/hotel-photos/terraza/terraza-7.webp",
+    "storagePath": "hotel/seed/terraza/terraza-7.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Piscina en la terraza",
-    "altEn": "Rooftop pool",
+    "altEs": "Zona de sillones y mesa de la terraza",
+    "altEn": "Rooftop lounge and table area",
     "sortOrder": 7,
-    "source": "IMG_7365.JPG"
+    "source": "terraza-nuevas/7.webp"
   },
   {
-    "src": "/hotel-photos/terraza/IMG_7368.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7368.webp",
+    "src": "/hotel-photos/terraza/terraza-8.webp",
+    "storagePath": "hotel/seed/terraza/terraza-8.webp",
     "area": "terraza",
     "room": null,
-    "altEs": "Comedor al aire libre",
-    "altEn": "Outdoor dining area",
+    "altEs": "Terraza, piscina y vista al Misti",
+    "altEn": "Rooftop, pool and Misti view",
     "sortOrder": 8,
-    "source": "IMG_7368.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7373.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7373.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Lounge y piscina",
-    "altEn": "Lounge and pool",
-    "sortOrder": 9,
-    "source": "IMG_7373.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7375.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7375.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Vista de Arequipa desde la terraza",
-    "altEn": "Arequipa views from the rooftop",
-    "sortOrder": 10,
-    "source": "IMG_7375.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7378.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7378.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Piscina de la terraza",
-    "altEn": "Rooftop pool",
-    "sortOrder": 11,
-    "source": "IMG_7378.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7380.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7380.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Terraza y piscina",
-    "altEn": "Rooftop and pool",
-    "sortOrder": 12,
-    "source": "IMG_7380.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7389.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7389.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Panorámica de Arequipa",
-    "altEn": "Arequipa panorama",
-    "sortOrder": 13,
-    "source": "IMG_7389.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7392.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7392.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Vista panorámica desde la terraza",
-    "altEn": "Panoramic view from the rooftop",
-    "sortOrder": 14,
-    "source": "IMG_7392.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7397.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7397.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Terraza de Chikan Hoteles",
-    "altEn": "Chikan Hoteles rooftop",
-    "sortOrder": 15,
-    "source": "IMG_7397.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7411.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7411.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Piscina y terraza",
-    "altEn": "Pool and rooftop",
-    "sortOrder": 16,
-    "source": "IMG_7411.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7416.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7416.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Lounge de la terraza",
-    "altEn": "Rooftop lounge",
-    "sortOrder": 17,
-    "source": "IMG_7416.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7420.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7420.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Solárium",
-    "altEn": "Sun deck",
-    "sortOrder": 18,
-    "source": "IMG_7420.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7427.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7427.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Terraza y zona de descanso",
-    "altEn": "Rooftop and relaxation area",
-    "sortOrder": 19,
-    "source": "IMG_7427.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7431.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7431.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Solárium con tumbonas",
-    "altEn": "Sun deck with loungers",
-    "sortOrder": 20,
-    "source": "IMG_7431.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7438.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7438.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Terraza con flores",
-    "altEn": "Rooftop with flowers",
-    "sortOrder": 21,
-    "source": "IMG_7438.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7444.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7444.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Piscina y vista de la ciudad",
-    "altEn": "Pool and city view",
-    "sortOrder": 22,
-    "source": "IMG_7444.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7461.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7461.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Vista aérea de la terraza",
-    "altEn": "Aerial view of the rooftop",
-    "sortOrder": 23,
-    "source": "IMG_7461.JPG"
-  },
-  {
-    "src": "/hotel-photos/terraza/IMG_7464.webp",
-    "storagePath": "hotel/seed/terraza/IMG_7464.webp",
-    "area": "terraza",
-    "room": null,
-    "altEs": "Terraza, piscina y Arequipa",
-    "altEn": "Rooftop, pool and Arequipa",
-    "sortOrder": 24,
-    "source": "IMG_7464.JPG"
+    "source": "terraza-nuevas/11.webp"
   }
 ];

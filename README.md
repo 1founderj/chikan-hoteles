@@ -77,10 +77,20 @@ El servidor por defecto es Node (`node-server`). Si despliegas en otra plataform
 - El preset de Nitro cambia automáticamente a `vercel` cuando Vercel define `VERCEL=1`; no configures el Output Directory como `dist`.
 - Carga las variables de `.env.example` en Vercel (Production y Preview). Sin ellas la web pública usa el catálogo de vista previa, pero el panel, la base de datos y las reservas persistentes no funcionan.
 
+## Pagos y reservas directas
+
+- En localhost, mientras no haya Supabase configurado, la reserva de habitaciones funciona de punta a punta en **modo de prueba**: disponibilidad, retención de 15 minutos, formulario de tarjeta y confirmación inmediata sin cargo real ni WhatsApp.
+- Al pulsar «Reservar esta habitación» en la Superior, Doble, Estándar o Individual, la búsqueda conserva esa habitación elegida: al indicar las fechas se muestra solo esa habitación y se abre directamente el formulario de datos del huésped. Si no hay cupo, se avisa y se ofrecen las demás.
+- La Habitación Familiar es la única con otro formato: su ficha muestra un mensaje destacado y un formulario que abre WhatsApp para consultar y confirmar (el hotel tiene pocas unidades familiares). No aparece en la disponibilidad de pago en línea y el servidor rechaza cualquier retención suya.
+- Terraza: la reserva con servicio del hotel tiene horario de 09:00 a 22:00 (máximo 5 horas por reserva), aforo máximo de 40 personas, 1 drink de cortesía por persona y café, tés y agua caliente. La entrada es gratuita si el cliente consume del bar (el consumo se paga aparte); si trae su propia bebida paga entrada: S/ 20 por persona de 1 a 4 personas y S/ 15 por persona de 5 a 40, calculada automáticamente en el formulario. El formulario ofrece además la opción «Reservar apenas el espacio» (traes tu propia comida y bebidas), que deriva directamente a WhatsApp en lugar del pago en línea.
+- Con Supabase configurado, al confirmarse una reserva queda registrada en la tabla `bookings` (visible en el panel) y, si Resend está configurado, el hotel recibe un aviso por correo con el código, la habitación, las fechas y los datos del huésped. En la vista previa local la reserva vive en memoria del servidor y se reinicia al reiniciarlo.
+- El cobro con tarjeta real permanece pendiente de conectar Izipay/Culqi; `PAYMENT_DEMO=1` permite probar la confirmación de reservas con Supabase (marcadas como pago de prueba) antes de tener las credenciales de la pasarela. No uses `PAYMENT_DEMO=1` en producción real.
+- El visor de fotos (`src/components/hotel/photo-lightbox.tsx`) permite hacer clic en las imágenes, pasar de una a otra con botones, teclado o deslizando en móvil, tanto en la galería general como en la ficha de cada habitación.
+
 ## Estado actual
 
 - Web bilingüe, panel, roles, retenciones y lógica de disponibilidad implementados.
-- 5 habitaciones confirmadas (Superior, Doble, Estándar, Individual y Familiar) con tarifas, camas y servicios; 123 fotos preparadas para importar desde el panel. Las tarifas incluyen IGV + impuestos.
+- 5 habitaciones confirmadas (Superior, Doble, Estándar, Individual y Familiar) con tarifas, camas y servicios. La Habitación Doble usa las 6 fotos nuevas (3 de habitación y 3 de baño), la Habitación Familiar usa sus 6 fotos nuevas, la Sala de Convenciones usa las 5 fotos nuevas con mobiliario (se retiraron las 8 del salón vacío sin sillas) y la Terraza quedó con 8 fotos nuevas curadas en lugar de las 24 anteriores (la portada es la de piscina y terraza). En total hay 109 fotos preparadas para importar desde el panel. Las tarifas incluyen IGV + impuestos.
 - Paseos: ficha con galería, formulario de reserva por pasos y tabla `tour_reservations`; el pago llega hasta el formulario de tarjeta y queda pendiente de la integración con Izipay/Culqi y de las tarifas.
 - Eventos y terraza: reserva en línea por pasos y tabla `experience_reservations`; las reservas ya no se envían por correo y se ven en el panel. El cargo con tarjeta queda pendiente de la pasarela.
 - Pendiente: datos reales y tarifas del hotel, integración de Izipay y Culqi, iCal, GA4 y publicación del dominio.
