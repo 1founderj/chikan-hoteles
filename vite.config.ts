@@ -36,6 +36,12 @@ export default defineConfig(({ command }) => {
       ...(command === "build" ? [nitro({ preset: nitroPreset })] : []),
       react(),
     ],
-    server: { host: "::", port: 8080 },
+    server: {
+      host: "::",
+      port: 8080,
+      watch: {
+        ignored: ["**/*.tmpdir/**", "**/.*.tmpdir/**"],
+      },
+    },
   };
 });
