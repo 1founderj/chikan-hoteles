@@ -77,6 +77,14 @@ El servidor por defecto es Node (`node-server`). Si despliegas en otra plataform
 - El preset de Nitro cambia automáticamente a `vercel` cuando Vercel define `VERCEL=1`; no configures el Output Directory como `dist`.
 - Carga las variables de `.env.example` en Vercel (Production y Preview). Sin ellas la web pública usa el catálogo de vista previa, pero el panel, la base de datos y las reservas persistentes no funcionan.
 
+## Identidad visual
+
+- Paleta oficial: Terracota `#A84A45` (alterno `#B4534E`), Gris perla `#E8E8E8`, Blanco roto `#F5F3F0`, Ocre dorado `#C99A5B` y Carbón `#2B2B2B`.
+- Tipografía: **IM Fell English SC** para títulos y **Montserrat** (400, 600, 700) para textos y UI.
+- Logos: `chikan-logo-dia.webp` (terracota sobre fondos claros), `chikan-logo-noche.webp` (ocre sobre fondos oscuros) y `chikan-logo-blanco.webp` (blanco roto sobre terracota). Ancho mínimo: 120 px; no deformar ni recolorear fuera de las variantes aprobadas.
+- Slogan: «Vive la experiencia Chikan Hoteles». Voz sugerida: «Te esperamos en el corazón de Arequipa».
+- Contacto: Calle La Merced 514–516, Arequipa, Perú · fijo (054) 40540 · móviles +51 992 486 312 / +51 958 344 910 · chikanhoteles.com.
+
 ## Pagos y reservas directas
 
 - En localhost, mientras no haya Supabase configurado, la reserva de habitaciones funciona de punta a punta en **modo de prueba**: disponibilidad, retención de 15 minutos, formulario de tarjeta y confirmación inmediata sin cargo real ni WhatsApp.

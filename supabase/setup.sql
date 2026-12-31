@@ -703,7 +703,7 @@ grant all on public.tour_reservations to service_role;
 -- ===== 20261229000012_hotel_address.sql =====
 -- Confirmed hotel address.
 update public.hotel_settings
-set address = 'C. la Merced 514, Arequipa 04001',
+set address = 'Calle La Merced 514–516, Arequipa, Perú',
     updated_at = now()
 where id = 'hotel';
 

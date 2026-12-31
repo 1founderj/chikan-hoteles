@@ -7,7 +7,7 @@ export function whatsappLink(message?: string) { return message ? `${whatsapp}?t
 // La Habitación Familiar se consulta y confirma por WhatsApp: son pocas unidades familiares.
 export const whatsappOnlyRoomSlugs = new Set(['familiar']);
 export const isWhatsAppOnlyRoom = (slug: string) => whatsappOnlyRoomSlugs.has(slug);
-export const hotelAddress = 'C. la Merced 514, Arequipa 04001';
+export const hotelAddress = 'Calle La Merced 514–516, Arequipa, Perú';
 export const hotelCoordinates = { lat: -16.404678, lng: -71.539592 };
 export const searchSchema = z.object({ arrival: z.string().optional(), departure: z.string().optional(), guests: z.number().default(2).catch(2), room: z.string().optional() });
 export const gallerySchema = z.object({ area: z.string().default('todos').catch('todos') });
